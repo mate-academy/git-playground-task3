@@ -16,6 +16,10 @@ function main() {
       console.log(`Added note #${note.id}: ${note.text}`);
       break;
     }
+    case "count":{
+      const count = store.count;
+      console.log("You have <text> notes.");
+    }
     case "list": {
       const notes = store.all();
       if (notes.length === 0) {
