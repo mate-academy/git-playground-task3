@@ -18,7 +18,8 @@ function main() {
     }
     case "count":{
       const count = store.count;
-      console.log("You have <text> notes.");
+      console.log(`You have ${count} notes.`);
+      break;
     }
     case "list": {
       const notes = store.all();
