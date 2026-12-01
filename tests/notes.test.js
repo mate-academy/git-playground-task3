@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert");
 
-const { matches } = require("../lib/store");
+const { matches, toText } = require("../lib/store");
 
 const notes = [
   { id: 1, text: "buy milk" },
@@ -23,4 +23,15 @@ test("search finds a single containing note", () => {
 test("search returns nothing when no note contains the term", () => {
   const result = matches(notes, "xyz");
   assert.strictEqual(result.length, 0);
+});
+
+test("export text has one line per note", () => {
+  assert.strictEqual(
+    toText(notes),
+    "#1  buy milk\n#2  call the bank\n#3  milk the almonds\n"
+  );
+});
+
+test("export text is empty when there are no notes", () => {
+  assert.strictEqual(toText([]), "");
 });
