@@ -45,8 +45,18 @@ function main() {
       console.log(ok ? `Deleted note #${id}` : `No note #${id} found`);
       break;
     }
+    case "export": {
+      const file = rest.join(" ").trim() || "notes.txt";
+      if (!file.toLowerCase().endsWith(".txt")) {
+        console.log("Usage: notes export [file.txt]");
+        return;
+      }
+      const count = store.exportText(file);
+      console.log(`Exported ${count} note(s) to ${file}`);
+      break;
+    }
     default:
-      console.log("Commands: add <text> | list | search <term> | delete <id>");
+      console.log("Commands: add <text> | list | search <term> | delete <id> | export [file.txt]");
       console.log(`(Session locks after ${config.SESSION_TIMEOUT_MINUTES} minutes of inactivity.)`);
   }
 }
