@@ -27,6 +27,15 @@ function main() {
       }
       break;
     }
+    case "count": {
+      const notes = store.all();
+      if (notes.length === 0) {
+        console.log("No notes yet. Add one with: notes add <text>");
+        return;
+      }
+      console.log(`You have ${notes.length} notes.`);
+      break;
+    }
     case "search": {
       const term = rest.join(" ").trim();
       const found = store.search(term);
@@ -46,7 +55,7 @@ function main() {
       break;
     }
     default:
-      console.log("Commands: add <text> | list | search <term> | delete <id>");
+      console.log("Commands: add <text> | list | count | search <term> | delete <id>");
       console.log(`(Session locks after ${config.SESSION_TIMEOUT_MINUTES} minutes of inactivity.)`);
   }
 }
