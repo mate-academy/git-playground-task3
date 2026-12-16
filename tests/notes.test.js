@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert");
 
-const { matches } = require("../lib/store");
+const { matches, count } = require("../lib/store");
 
 const notes = [
   { id: 1, text: "buy milk" },

@@ -6,6 +6,12 @@ const [command, ...rest] = process.argv.slice(2);
 
 function main() {
   switch (command) {
+    case "count": {
+      const notes = store.all();
+      const count = store.count(notes);
+      console.log(`You have ${count} notes.`);
+      break;
+    }
     case "add": {
       const text = rest.join(" ").trim();
       if (!text) {
@@ -46,7 +52,7 @@ function main() {
       break;
     }
     default:
-      console.log("Commands: add <text> | list | search <term> | delete <id>");
+      console.log("Commands: count | add <text> | list | search <term> | delete <id>");
       console.log(`(Session locks after ${config.SESSION_TIMEOUT_MINUTES} minutes of inactivity.)`);
   }
 }
